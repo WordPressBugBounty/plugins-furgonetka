@@ -29,6 +29,11 @@ class Furgonetka_Public
     const FURGONETKA_CHECKOUT_REPLACEMENT_URL = '#portmonetka-open-in-new-tab';
 
     /**
+     * Map script path relative to the Furgonetka base URL (the file is served already minified)
+     */
+    const MAP_SCRIPT_PATH = '/js/dist/map/map.js';
+
+    /**
      * The ID of this plugin.
      *
      * @since    1.0.0
@@ -88,6 +93,12 @@ class Furgonetka_Public
     const SERVICE_UPS            = 'ups';
     const SERVICE_GLS            = 'gls';
     const SERVICE_FEDEX          = 'fedex';
+    const SERVICE_IZIDROP        = 'izidrop';
+    const SERVICE_FOXPOST        = 'foxpost';
+    const SERVICE_CORREOS        = 'correos';
+    const SERVICE_LAPOSTE        = 'laposte';
+    const SERVICE_NOVAPOST       = 'novapost';
+    const SERVICE_PACKETA        = 'packeta';
 
     /**
      * Initialize the class and set its properties.
@@ -191,7 +202,7 @@ class Furgonetka_Public
         }
 
         if ( is_checkout() || ( function_exists( 'has_block' ) && has_block( 'woocommerce/checkout' ) ) ) {
-            wp_enqueue_script( 'furgonetka_map', $furgonetkaBaseUrl . '/js/dist/map/map.js', array(), '1.0', true );
+            wp_enqueue_script( 'furgonetka_map', $furgonetkaBaseUrl . self::MAP_SCRIPT_PATH, array(), '1.0', true );
         }
 
         if ( ! is_checkout() ) {
@@ -879,6 +890,24 @@ class Furgonetka_Public
                 break;
             case self::SERVICE_GLS:
                 $result = 'GLS Szybka Paczka';
+                break;
+            case self::SERVICE_IZIDROP:
+                $result = 'Żabka';
+                break;
+            case self::SERVICE_FOXPOST:
+                $result = 'FOXPOST';
+                break;
+            case self::SERVICE_CORREOS:
+                $result = 'Correos';
+                break;
+            case self::SERVICE_LAPOSTE:
+                $result = 'La Poste';
+                break;
+            case self::SERVICE_NOVAPOST:
+                $result = 'Nova Post';
+                break;
+            case self::SERVICE_PACKETA:
+                $result = 'Packeta';
                 break;
         }
 

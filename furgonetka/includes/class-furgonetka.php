@@ -191,6 +191,11 @@ class Furgonetka
          * Furgonetka map management
          */
         require_once plugin_dir_path( __DIR__ ) . 'includes/class-furgonetka-map.php';
+
+        /**
+         * Cache and optimization plugins compatibility
+         */
+        require_once plugin_dir_path( __DIR__ ) . 'includes/class-furgonetka-cache-compatibility.php';
     }
 
     /**
@@ -414,6 +419,8 @@ class Furgonetka
 
         $this->blocks = new Furgonetka_Blocks( $this->loader, $this->plugin_public, $this->plugin_admin );
         $this->blocks->init();
+
+        Furgonetka_Cache_Compatibility::define_hooks();
     }
 
     /**

@@ -3,8 +3,8 @@ Contributors: Furgonetka
 Donate link: https://furgonetka.pl
 Tags: delivery, kurier, paczki, courier
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.9.10
+Tested up to: 7.2
+Stable tag: 1.9.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,12 @@ Tak, wtyczka umożliwia nadawanie paczek bezpośrednio z poziomu panelu WooComme
 6. Interaktywna mapa widoczna w koszyku sklepu, pozwalająca klientowi wybrać dogodny punkt odbioru podczas finalizacji zakupów.
 
 == Changelog ==
+
+= 1.9.11 =
+* Added courier names for Żabka, FOXPOST, Correos, La Poste, Nova Post and Packeta pickup points in order details
+* Fixed the pickup point map not working when LiteSpeed Cache JS minification is enabled - the map script is now excluded automatically, no manual "JS Excludes" entry is needed
+* The map script is also excluded from WP Rocket JS minification and combination
+* Verified compatibility with WordPress 7.2 and WooCommerce 11.3.1
 
 = 1.9.10 =
 * Verified compatibility with WooCommerce 11.2.1
